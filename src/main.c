@@ -1,4 +1,4 @@
-#include <nyvela/user/syslib.h>
+#include <lumen/user/syslib.h>
 
 #include "../include/device.h"
 #include "../include/npcid/query.h"

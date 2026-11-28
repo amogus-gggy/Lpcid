@@ -1,5 +1,5 @@
-#include <nyvela/arch/x86_64/asm/io.h>
-#include <nyvela/user/syslib.h>
+#include <lumen/arch/x86_64/asm/io.h>
+#include <lumen/user/syslib.h>
 #include "../include/confspace.h"
 
 uint32_t cs_read_dword(uint8_t bus, uint8_t slot, uint8_t func, uint8_t offset) {
