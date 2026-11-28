@@ -1,5 +1,5 @@
-#ifndef NPCIDEVICE_H
-#define NPCIDEVICE_H
+#ifndef LPCIDEVICE_H
+#define LPCIDEVICE_H
 
 #include <stdint.h>
 
@@ -34,4 +34,4 @@ uint64_t get_bar_addr(uint8_t bus, uint8_t dev, uint8_t func, uint8_t bar);
 
 bool append_device(pci_device_t dev);
 
-#endif // NPCIDEVICE_H
+#endif // LPCIDEVICE_H

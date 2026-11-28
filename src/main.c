@@ -1,9 +1,9 @@
 #include <lumen/user/syslib.h>
 
 #include "../include/device.h"
-#include "../include/npcid/query.h"
+#include "../include/lpcid/query.h"
 
-void send_device(npcid_dev_query_t dev_query, uint64_t sender) {
+void send_device(lpcid_dev_query_t dev_query, uint64_t sender) {
   for (uint64_t i = 0; i < devices_length; i++) {
     if (devices[i].base_class == dev_query.base_class && devices[i].sub_class == dev_query.sub_class && devices[i].prog_if == dev_query.prog_if) {
       sys_ipc_send(sender, &devices[i], sizeof(pci_device_t));
@@ -11,7 +11,7 @@ void send_device(npcid_dev_query_t dev_query, uint64_t sender) {
   }
 }
 
-void send_bar(npcid_bar_query_t bar_query, uint64_t sender) {
+void send_bar(lpcid_bar_query_t bar_query, uint64_t sender) {
   uint64_t addr = 0;
   
   if (bar_query.bar <= 5) 
@@ -40,18 +40,18 @@ void _start(void) {
   while (true) {
     int64_t read = sys_ipc_poll(msg, sizeof(msg), &sender);
 
-    if (read < sizeof(ipc_npcid_query_t)) {
+    if (read < sizeof(ipc_lpcid_query_t)) {
       continue;
     }
 
-    ipc_npcid_query_t query = *(ipc_npcid_query_t*)msg;
+    ipc_lpcid_query_t query = *(ipc_lpcid_query_t*)msg;
     
     switch (query.func) {
-      case NPCID_GET_DEVICE:
+      case LPCID_GET_DEVICE:
         send_device(query.args.dev_query, sender);
         break;
 
-      case NPCID_GET_BAR:
+      case LPCID_GET_BAR:
         send_bar(query.args.bar_query, sender);
         break;
     }

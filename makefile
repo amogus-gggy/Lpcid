@@ -1,7 +1,7 @@
-include npcid.conf
+include lpcid.conf
 
 ifndef USERLIB_PATH
-$(error USERLIB_PATH is not defined (see npcid.conf))
+$(error USERLIB_PATH is not defined (see lpcid.conf))
 endif
 
 CC := gcc
@@ -10,7 +10,7 @@ OBJCOPY := objcopy
 
 BUILD := build
 
-TARGET := $(BUILD)/npcid
+TARGET := $(BUILD)/lpcid
 ELF := $(TARGET).elf
 BIN := $(TARGET).bin
 
